@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roman Numeral Converter</title>
+<style>body{font-family:system-ui,sans-serif;margin:0;background:#f4f7fb;color:#17233b}main{max-width:720px;margin:40px auto;padding:28px;background:#fff;border-radius:16px;box-shadow:0 8px 30px #0002}label{display:block;margin:14px 0 6px;font-weight:650}input{width:100%;box-sizing:border-box;padding:11px;border:1px solid #b8c4d6;border-radius:9px}button{margin-top:18px;padding:12px 18px;border:0;border-radius:9px;background:#1456c8;color:#fff;font-weight:700;cursor:pointer}#out{margin-top:20px;padding:16px;background:#eaf1ff;border-radius:10px;line-height:1.7;font-size:1.2rem}.note{color:#52627c}</style>
+</head>
+<body><main>
+<h1>Roman Numeral Converter</h1>
+<p>Convert a whole number from 1 to 3999 into Roman numerals.</p>
+<label>Number <input id="n" type="number" min="1" max="3999" step="1" value="2026"></label>
+<button id="go">Convert</button>
+<div id="out" aria-live="polite"></div>
+<p class="note">I = 1 · V = 5 · X = 10 · L = 50 · C = 100 · D = 500 · M = 1000</p>
+</main>
+<script>
+document.getElementById('go').onclick=()=>{let n=parseInt(document.getElementById('n').value,10);if(!(n>=1&&n<=3999)){document.getElementById('out').textContent='Enter a whole number from 1 to 3999.';return;}const table=[[1000,'M'],[900,'CM'],[500,'D'],[400,'CD'],[100,'C'],[90,'XC'],[50,'L'],[40,'XL'],[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']];let s='';for(const [v,r] of table){while(n>=v){s+=r;n-=v;}}document.getElementById('out').innerHTML=`<strong>${s}</strong>`;};
+document.getElementById('go').click();
+</script></body></html>
